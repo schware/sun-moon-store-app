@@ -13,7 +13,7 @@ test('셸은 하드웨어가 있는 자리만 연다', () => {
 })
 
 test('서버 주소는 http(s) 의 출처만', () => {
-  assert.equal(normaliseServerUrl(' http://211.217.183.232:8087/ '), 'http://211.217.183.232:8087')
+  assert.equal(normaliseServerUrl(' http://sunmoonwork.duckdns.org:8087/ '), 'http://sunmoonwork.duckdns.org:8087')
   assert.equal(normaliseServerUrl('https://pos.example.com/path'), 'https://pos.example.com')
   assert.equal(normaliseServerUrl('file:///C:/x'), null)
   assert.equal(normaliseServerUrl('javascript:alert(1)'), null)
@@ -21,9 +21,9 @@ test('서버 주소는 http(s) 의 출처만', () => {
 })
 
 test('CSP 는 스크립트를 셸 안으로, 연결을 Device Server 로 묶는다', () => {
-  const csp = contentSecurityPolicy('http://211.217.183.232:8087')
+  const csp = contentSecurityPolicy('http://sunmoonwork.duckdns.org:8087')
   assert.match(csp, /script-src 'self'(;|$)/)
-  assert.match(csp, /connect-src 'self' http:\/\/211\.217\.183\.232:8087 ws:\/\/211\.217\.183\.232:8087/)
+  assert.match(csp, /connect-src 'self' http:\/\/sunmoonwork\.duckdns\.org:8087 ws:\/\/sunmoonwork\.duckdns\.org:8087/)
   assert.doesNotMatch(csp, /unsafe-eval/)
   assert.match(contentSecurityPolicy(null), /connect-src 'self'(;|$)/)
 })
